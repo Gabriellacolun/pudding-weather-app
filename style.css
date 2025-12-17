@@ -1,0 +1,206 @@
+/* 🍮 PUDDING WEATHER - ESTILO FINAL ALINEADO 🍮 */
+
+:root {
+    /* PALETA DE COLORES */
+    --latte-bg: #CDB39B;         /* Café tostado (Fondo Día) */
+    --vanilla-cloud: #FFF9D1;    /* Amarillo Vainilla (Nubes) */
+    
+    /* Bordes y Textos */
+    --caramel-drizzle: #DDBEA9;  /* Beige tostado (Bordes) */
+    --soft-honey: #EBD4C0;       /* Sombra sólida */
+    --cocoa-soft: #8A7973;       /* Texto principal */
+    --milk-tea: #B0A098;         /* Texto secundario */
+    --blush-pink: #FADADD;       /* Botones Rosas */
+  
+    /* FONDOS DINÁMICOS */
+    --bg-sunny: #CDB39B; 
+    --bg-rainy: #BFAFB2; 
+    --bg-night: #8D7B74; /* Noche Cacao/Mocha */
+    --bg-cozy: #6D5E68;  
+  
+    /* TARJETAS INTERNAS */
+    --sunny-card: #FFFDE7;
+    --rainy-card: #F2E6ED;
+    --night-card: #EBE5CE; 
+  }
+  
+  body {
+    background-color: var(--bg-sunny);
+    font-family: 'Press Start 2P', cursive;
+    color: var(--cocoa-soft);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; 
+    transition: background-color 1.5s ease-in-out;
+  }
+  
+  /* Clases dinámicas */
+  body.bg-rainy { background-color: var(--bg-rainy); }
+  body.bg-night { background-color: var(--bg-night); }
+  body.cozy-active { background-color: var(--bg-cozy) !important; }
+  
+  /* --- ☁️ NUBES (Sin cambios) --- */
+  .clouds-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+  .pixel-cloud {
+    position: absolute; width: 40px; height: 40px; background: var(--vanilla-cloud);
+    box-shadow: 40px 0 0 0 var(--vanilla-cloud), 80px 0 0 0 var(--vanilla-cloud), 120px 0 0 0 var(--vanilla-cloud), 20px -40px 0 0 var(--vanilla-cloud), 60px -40px 0 0 var(--vanilla-cloud), 100px -40px 0 0 var(--vanilla-cloud), 140px -20px 0 0 var(--vanilla-cloud), -20px 20px 0 0 var(--vanilla-cloud);
+    opacity: 0.9; image-rendering: pixelated;
+  }
+  .c1 { top: 15%; left: -50%; animation: floatCloud 90s infinite linear; animation-delay: -10s; transform: scale(1.8); }
+  .c2 { bottom: 20%; left: -50%; animation: floatCloud 120s infinite linear reverse; animation-delay: -45s; transform: scale(2.2); }
+  .c3 { top: 60%; left: -50%; animation: floatCloud 150s infinite linear; animation-delay: -80s; transform: scale(1.5); opacity: 0.7; }
+  @keyframes floatCloud { 0% { left: -50%; } 100% { left: 150%; } }
+  
+  /* --- LAYOUT PRINCIPAL --- */
+  .main-layout {
+      display: flex; align-items: flex-start; justify-content: center;
+      gap: 30px; padding: 20px; padding-top: 80px; width: 100%; box-sizing: border-box;
+  }
+  @media (max-width: 850px) {
+      .main-layout { flex-direction: column; align-items: center; }
+      .weekly-container { margin-left: 0; width: 320px; max-height: 300px; }
+  }
+  
+  /* --- 🍮 TARJETA PRINCIPAL --- */
+  .card-container {
+    background-color: rgba(255, 255, 255, 0.6); 
+    width: 320px; padding: 35px; text-align: center;
+    border: 4px solid var(--caramel-drizzle); border-radius: 35px;
+    box-shadow: 8px 8px 0px var(--soft-honey);
+    position: relative; backdrop-filter: blur(2px);
+  }
+  
+  .mascot-wrapper { margin-top: -110px; margin-bottom: 15px; display: flex; justify-content: center; position: relative; z-index: 10; }
+  .pixel-mascot { width: 150px; image-rendering: pixelated; filter: drop-shadow(0px 5px 0px rgba(221, 190, 169, 0.5)); }
+  .title { font-size: 18px; margin-bottom: 25px; }
+  
+  /* --- 🔧 CORRECCIÓN: INPUT Y BOTÓN ALINEADOS --- */
+  input {
+    box-sizing: border-box; /* <--- ¡ESTO LO ARREGLA! */
+    width: 100%; 
+    padding: 15px; 
+    margin-bottom: 15px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 3px solid var(--caramel-drizzle);
+    border-radius: 20px; 
+    color: var(--cocoa-soft);
+    font-family: inherit; 
+    outline: none; 
+    text-align: center; 
+    font-size: 12px;
+  }
+  input::placeholder { color: var(--milk-tea); }
+  
+  button#searchBtn {
+    box-sizing: border-box; /* <--- Agregado aquí también por seguridad */
+    width: 100%; 
+    padding: 15px;
+    background-color: var(--blush-pink);
+    border: 3px solid var(--caramel-drizzle);
+    border-radius: 20px; 
+    color: #fff;
+    font-family: inherit; 
+    cursor: pointer; 
+    font-size: 12px; 
+    text-transform: uppercase;
+    box-shadow: 0px 5px 0px var(--caramel-drizzle);
+    text-shadow: 1px 1px 0px rgba(138, 121, 115, 0.3); 
+    transition: all 0.1s;
+  }
+  button#searchBtn:hover { transform: translateY(2px); box-shadow: 0px 3px 0px var(--caramel-drizzle); background-color: #ffdee6; }
+  button#searchBtn:active { transform: translateY(5px); box-shadow: 0px 0px 0px var(--caramel-drizzle); }
+  
+  /* --- TARJETA DE RESULTADOS --- */
+  .weather-card {
+    margin-top: 30px; padding: 20px; border-radius: 25px;
+    border: 3px dashed var(--caramel-drizzle);
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  
+  .main-temp { font-size: 42px; margin-bottom: 10px; }
+  .cute-desc-container { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .cute-desc { font-size: 10px; background: white; padding: 8px 15px; border-radius: 15px; color: var(--caramel-drizzle); }
+  .weather-icon-main { font-size: 20px; }
+  .weather-sunny { background-color: var(--sunny-card); }
+  .weather-rainy { background-color: var(--rainy-card); }
+  .weather-night { background-color: var(--night-card); color: var(--cocoa-soft); }
+  
+  /* --- MINI STATS --- */
+  .stats-scroll-container { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: var(--caramel-drizzle) transparent; }
+  .stat-card { min-width: 85px; padding: 15px 10px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; border: 2px solid rgba(139, 107, 97, 0.1); box-shadow: 4px 4px 0px rgba(139, 107, 97, 0.1); }
+  .card-humidity { background-color: #E3F2FD; color: #427599; }
+  .card-uv { background-color: var(--sunny-card); color: #BFA15F; }
+  .card-wind { background-color: #E0F2F1; color: #4DB6AC; }
+  .card-rain { background-color: var(--rainy-card); color: #AD7A99; }
+  .stat-icon { font-size: 18px; margin-bottom: 5px; }
+  .stat-value { font-size: 13px; font-weight: bold; margin-bottom: 3px; }
+  .stat-label { font-size: 7px; text-transform: uppercase; opacity: 0.8; letter-spacing: 1px; }
+  
+  /* --- 📅 PRONÓSTICO --- */
+  .weekly-container {
+    background-color: rgba(255, 255, 255, 0.6); padding: 25px; border-radius: 30px;
+    border: 3px solid var(--caramel-drizzle); box-shadow: 8px 8px 0px var(--soft-honey);
+    width: 220px; max-height: 450px; overflow-y: auto; animation: slideIn 0.8s ease; backdrop-filter: blur(2px);
+  }
+  .weekly-title { font-size: 12px; margin-bottom: 20px; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+  .day-card { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; margin-bottom: 12px; border-radius: 15px; border: 2px solid rgba(139, 107, 97, 0.1); box-shadow: 3px 3px 0px rgba(139, 107, 97, 0.1); transition: transform 0.2s; }
+  .day-card:hover { transform: scale(1.02); }
+  .day-name { font-size: 10px; width: 40px; font-weight: bold; text-transform: lowercase; }
+  .day-icon { font-size: 16px; }
+  .day-temp { font-size: 11px; font-weight: bold; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  
+  /* --- BOTÓN FLOTANTE --- */
+  .btn-cozy-floating { position: fixed; bottom: 30px; right: 30px; z-index: 100; width: 65px; height: 65px; border-radius: 50%; display: flex; justify-content: center; align-items: center; padding: 0; padding-bottom: 4px; background-color: var(--caramel-drizzle); color: white; border: 4px solid var(--cocoa-soft); font-size: 30px; cursor: pointer; box-shadow: 6px 6px 0px rgba(0,0,0,0.2); transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  .btn-cozy-floating:hover { transform: scale(1.1) rotate(-10deg); background-color: var(--soft-honey); }
+  .btn-cozy-floating.active { background-color: #E57373; transform: translateY(4px); box-shadow: 2px 2px 0px rgba(0,0,0,0.2); padding-bottom: 0; }
+  
+/* --- 🌧️ LLUVIA PIXEL ART: LIGERA Y ESPACIADA --- */
+
+.pixel-rain-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 5;
+    display: none;
+  }
+  
+  .rain-layer {
+    width: 100%; height: 100%;
+  
+    /* 1. DIBUJO SVG (Gotas más finas) */
+    /* Definimos un lienzo grande (width='100') para que haya mucho espacio vacío. */
+    /* La gota (rect) ahora es width='2' (más fina). */
+    background-image: 
+      url("data:image/svg+xml,%3Csvg width='100' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='2' height='20' fill='white' fill-opacity='0.8'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg width='100' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='2' height='20' fill='white' fill-opacity='0.6'/%3E%3C/svg%3E");
+  
+    /* 2. ESPACIADO (Menos saturación) */
+    /* Repetimos el patrón cada 100px de ancho y 80px de alto. */
+    /* Esto crea los "huecos" o líneas muertas que pediste. */
+    background-size: 100px 80px, 100px 80px;
+    
+    /* 3. POSICIÓN INTERCALADA */
+    /* Capa 1: Empieza normal. */
+    /* Capa 2: Empieza a la mitad (50px derecha, 40px abajo) para rellenar huecos. */
+    background-position: 0 0, 50px 40px;
+  
+    opacity: 1;
+    image-rendering: pixelated;
+  
+    /* ANIMACIÓN: Caída relajada */
+    animation: pixelRainFall 0.6s infinite linear;
+  }
+  
+  @keyframes pixelRainFall {
+    0% {
+      background-position: 0 0, 50px 40px;
+    }
+    100% {
+      /* Movemos el fondo exactamente la altura del patrón (80px) hacia abajo */
+      background-position: 0 80px, 50px 120px;
+    }
+  }

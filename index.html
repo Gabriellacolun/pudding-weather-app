@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PuddingWeather 🍮</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="clouds-container">
+        <div class="pixel-cloud c1"></div>
+        <div class="pixel-cloud c2"></div>
+        <div class="pixel-cloud c3"></div> </div>
+
+    <div class="main-layout">
+        
+        <div class="card-container">
+            
+            <div class="mascot-wrapper">
+                <img src="pudding.gif" alt="Pudding Mascot" class="pixel-mascot">
+            </div>
+
+            <h1 class="title">PuddingWeather</h1>
+            
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Ciudad...">
+                <button id="searchBtn">VER CLIMA</button>
+            </div>
+
+            <div class="weather-card" id="weatherCard" style="display: none;">
+                
+                <div class="main-temp">
+                    <span id="tempValue">--</span>°
+                </div>
+                
+                <div class="cute-desc-container">
+                    <span class="cute-desc" id="weatherDesc">Cargando...</span>
+                    <span id="weatherIconMain" class="weather-icon-main"></span>
+                </div>
+
+                <div class="stats-scroll-container">
+                    <div class="stat-card card-humidity">
+                        <div class="stat-icon">💧</div>
+                        <div class="stat-value" id="humidValue">--%</div>
+                        <div class="stat-label">Humedad</div>
+                    </div>
+                    <div class="stat-card card-uv">
+                        <div class="stat-icon">☀️</div>
+                        <div class="stat-value" id="uvValue">--</div>
+                        <div class="stat-label">Índice UV</div>
+                    </div>
+                    <div class="stat-card card-wind">
+                        <div class="stat-icon">🍃</div>
+                        <div class="stat-value" id="windValue">--</div>
+                        <div class="stat-label">Viento</div>
+                    </div>
+                    <div class="stat-card card-rain">
+                        <div class="stat-icon">☔</div>
+                        <div class="stat-value" id="rainProbValue">--%</div>
+                        <div class="stat-label">Lluvia</div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <div class="weekly-container" id="weeklyContainer" style="display: none;">
+            <h3 class="weekly-title">Próximos Días</h3>
+            <div class="weekly-list" id="weeklyList">
+                </div>
+        </div>
+
+    </div> <button id="cozyBtn" class="btn-cozy-floating" title="Modo Cozy">☕</button>
+
+    <div class="pixel-rain-container" id="rainContainer">
+        <div class="rain-layer"></div>
+    </div>
+
+    <audio id="cozyMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
