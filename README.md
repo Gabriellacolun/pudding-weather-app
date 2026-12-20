@@ -4,7 +4,7 @@ Aplicación web del clima con búsqueda por ciudad o geolocalización, pronósti
 
 **Demo en vivo:** https://pudding-weather-app.vercel.app
 
-![Captura de pudding-weather-app](https://s0.wp.com/mshots/v1/https%3A%2F%2Fpudding-weather-app.vercel.app?w=1200)
+![Captura](docs/pudding-screenshot.png)
 
 ## Funcionalidades
 
