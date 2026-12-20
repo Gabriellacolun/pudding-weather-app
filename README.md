@@ -2,6 +2,8 @@
 
 Aplicación web del clima con búsqueda por ciudad o geolocalización, pronóstico de la semana y temas visuales que cambian según las condiciones (soleado, lluvia, noche).
 
+**Demo en vivo:** https://pudding-weather-app.vercel.app
+
 ## Funcionalidades
 
 - Clima actual por ciudad o por ubicación del navegador.
