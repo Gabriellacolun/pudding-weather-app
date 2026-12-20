@@ -1,7 +1,7 @@
 /* 🍮 PUDDING WEATHER - Lógica Final Limpia */
 
-// 🔑 ¡TU API KEY AQUÍ!
-const apiKey = 'b7b8f551a7aca5260a03df8081c088e0'; 
+// 🔑 Configura tu propia API key de OpenWeatherMap (ver README)
+const apiKey = 'TU_API_KEY_DE_OPENWEATHERMAP'; // Reemplaza con tu propia clave; nunca publiques una clave real 
 
 const btn = document.getElementById('searchBtn');
 const input = document.getElementById('cityInput');
